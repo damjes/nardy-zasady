@@ -64,10 +64,10 @@ jobs:
         run: sudo locale-gen pl_PL.UTF-8
 
       - name: Budowanie PDF-ów
-        run: make
+        run: make -j$(nproc)
         env:
           ELECTRON_DISABLE_SANDBOX: 1
-      
+
       - name: Pobranie wersji z Gita
         id: pobierz_wersje
         run: |

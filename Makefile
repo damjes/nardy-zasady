@@ -17,13 +17,13 @@ endif
 
 all: $(PDFY)
 
-pdf/nardy-%.pdf: formaty/%.typ tmp/schematy.pdf tmp/wersja.typ pdf
+pdf/nardy-%.pdf: formaty/%.typ tmp/schematy.pdf tmp/wersja.typ | pdf
 	typst compile --root . --deps tmp/deps-$*.d --deps-format make $< $@
 
-tmp/schematy.pdf: schematy.drawio tmp
+tmp/schematy.pdf: schematy.drawio | tmp
 	$(DRAWIO) $< -o $@
 
-tmp/wersja.typ: wersja.sh .git/HEAD .git/refs/*/* tmp
+tmp/wersja.typ: wersja.sh .git/HEAD .git/refs/*/* | tmp
 	./$< > $@
 
 $(KATALOGI_WYJSCIOWE):
@@ -32,6 +32,6 @@ $(KATALOGI_WYJSCIOWE):
 clean:
 	rm -rf $(KATALOGI_WYJSCIOWE)
 
-rebuild: clean all
+rebuild: clean .WAIT all
 
 -include $(ZALEZNOSCI)
