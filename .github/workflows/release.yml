@@ -27,8 +27,8 @@ jobs:
 
       - name: Instalacja draw.io
         run: |
-          gh release download -R jgraph/drawio-desktop -p 'drawio-amd64-*.deb'
-          sudo apt-get install -y ./drawio-amd64-${DRAWIO_VERSION}.deb
+          gh release download -R jgraph/drawio-desktop -p 'drawio-amd64-*.deb' -O drawio.deb
+          sudo apt-get install -y ./drawio.deb
 
       - name: Instalacja Typst
         run: |
