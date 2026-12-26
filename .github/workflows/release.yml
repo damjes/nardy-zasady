@@ -8,6 +8,7 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   build:
@@ -26,24 +27,18 @@ jobs:
 
       - name: Instalacja draw.io
         run: |
-          DRAWIO_VERSION=$(curl -s https://api.github.com/repos/jgraph/drawio-desktop/releases/latest \
-            | grep '"tag_name"' | sed 's/.*"v\([^"]*\)".*/\1/')
-          wget -q "https://github.com/jgraph/drawio-desktop/releases/download/v${DRAWIO_VERSION}/drawio-amd64-${DRAWIO_VERSION}.deb"
+          gh release download -R jgraph/drawio-desktop -p 'drawio-amd64-*.deb'
           sudo apt-get install -y ./drawio-amd64-${DRAWIO_VERSION}.deb
 
       - name: Instalacja Typst
         run: |
-          TYPST_VERSION=$(curl -s https://api.github.com/repos/typst/typst/releases/latest \
-            | grep '"tag_name"' | sed 's/.*"v\([^"]*\)".*/\1/')
-          wget -q "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz"
+          gh release download -R typst/typst -p 'typst-x86_64-unknown-linux-musl.tar.xz'
           tar xf typst-x86_64-unknown-linux-musl.tar.xz
           sudo mv typst-x86_64-unknown-linux-musl/typst /usr/local/bin/
 
       - name: Instalacja fonta Iosevka Term Slab Nerd Font
         run: |
-          NERD_FONTS_VERSION=$(curl -s https://api.github.com/repos/ryanoasis/nerd-fonts/releases/latest \
-            | grep '"tag_name"' | sed 's/.*"v\([^"]*\)".*/\1/')
-          wget -q "https://github.com/ryanoasis/nerd-fonts/releases/download/v${NERD_FONTS_VERSION}/IosevkaTermSlab.tar.xz"
+          gh release download -R ryanoasis/nerd-fonts -p 'IosevkaTermSlab.tar.xz'
           mkdir -p ~/.local/share/fonts/IosevkaTermSlab
           tar xf IosevkaTermSlab.tar.xz -C ~/.local/share/fonts/IosevkaTermSlab
 
